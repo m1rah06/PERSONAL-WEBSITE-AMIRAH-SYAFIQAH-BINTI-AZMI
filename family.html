@@ -1,0 +1,832 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Family | Mira's Personal Website</title>
+
+    <style>
+
+        /* GENERAL SETTINGS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #3B241A;
+            color: #F3EBDD;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION BAR */
+        header {
+            background-color: #2B1B16;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #F3EBDD;
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: #D6BFA8;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: white;
+            border-bottom: 1px solid #D6BFA8;
+        }
+
+        /* PAGE INTRODUCTION */
+        .page-intro {
+            text-align: center;
+            padding: 75px 20px 45px;
+            background-color: #493126;
+        }
+
+        .page-intro .subtitle {
+            color: #D6BFA8;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .page-intro h1 {
+            font-family: Georgia, serif;
+            font-size: 43px;
+            color: #F3EBDD;
+            margin-bottom: 15px;
+        }
+
+        .page-intro p {
+            max-width: 650px;
+            margin: auto;
+            color: #D6BFA8;
+            font-size: 15px;
+        }
+
+        /* SECTION GENERAL */
+        section {
+            padding: 65px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading span {
+            color: #D6BFA8;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            color: #F3EBDD;
+            font-family: Georgia, serif;
+            font-size: 32px;
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: #D6BFA8;
+            font-size: 14px;
+        }
+
+        /* FAMILY INTRODUCTION */
+        .family-intro {
+            text-align: center;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .family-intro p {
+            color: #E9DED0;
+            font-size: 15px;
+            line-height: 2;
+            margin-bottom: 18px;
+        }
+
+        .family-quote {
+            color: #D6BFA8;
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 21px;
+            margin-top: 25px;
+        }
+
+        /* FAMILY PHOTO */
+        .family-photo-section {
+            background-color: #E9DED0;
+            color: #2B1B16;
+        }
+
+        .family-photo-section .section-heading h2 {
+            color: #2B1B16;
+        }
+
+        .family-photo-section .section-heading p {
+            color: #765344;
+        }
+
+        .main-family-photo {
+            max-width: 800px;
+            margin: auto;
+            background-color: #D6BFA8;
+            padding: 12px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .main-family-photo img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .photo-caption {
+            text-align: center;
+            color: #765344;
+            font-size: 13px;
+            font-style: italic;
+            margin-top: 12px;
+        }
+
+        /* FAMILY MEMBERS */
+        .family-members {
+            background-color: #3B241A;
+        }
+
+        .family-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .family-card {
+            background-color: #F3EBDD;
+            color: #2B1B16;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+            transition: 0.3s ease;
+        }
+
+        .family-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+        }
+
+        .family-image {
+            width: 100%;
+            height: 250px;
+            background-color: #D6BFA8;
+            overflow: hidden;
+        }
+
+        .family-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: 0.4s;
+        }
+
+        .family-card:hover .family-image img {
+            transform: scale(1.06);
+        }
+
+        .family-info {
+            padding: 20px 12px 25px;
+            text-align: center;
+        }
+
+        .family-role {
+            display: inline-block;
+            background-color: #765344;
+            color: #F3EBDD;
+            padding: 5px 13px;
+            border-radius: 20px;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .family-info h3 {
+            color: #2B1B16;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            margin: 13px 0 8px;
+        }
+
+        .family-info p {
+            color: #765344;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* FAMILY BOND */
+        .family-bond {
+            background-color: #E9DED0;
+            color: #2B1B16;
+        }
+
+        .family-bond .section-heading h2 {
+            color: #2B1B16;
+        }
+
+        .family-bond .section-heading p {
+            color: #765344;
+        }
+
+        .bond-content {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .bond-content p {
+            color: #493126;
+            font-size: 15px;
+            line-height: 2;
+            margin-bottom: 18px;
+        }
+
+        .bond-highlight {
+            background-color: #D6BFA8;
+            padding: 25px;
+            border-left: 5px solid #765344;
+            border-radius: 8px;
+            margin-top: 25px;
+            color: #493126;
+            font-family: Georgia, serif;
+            font-style: italic;
+        }
+
+        /* FAMILY ACTIVITIES */
+        .activities-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .activity-card {
+            background-color: #493126;
+            border: 1px solid #765344;
+            border-radius: 15px;
+            padding: 28px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-6px);
+            background-color: #53382C;
+        }
+
+        .activity-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .activity-card h3 {
+            color: #F3EBDD;
+            font-family: Georgia, serif;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .activity-card p {
+            color: #D6BFA8;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* CAMERON HIGHLANDS TRIP */
+        .trip-section {
+            background-color: #E9DED0;
+            color: #2B1B16;
+        }
+
+        .trip-section .section-heading h2 {
+            color: #2B1B16;
+        }
+
+        .trip-section .section-heading p {
+            color: #765344;
+        }
+
+        .trip-description {
+            max-width: 850px;
+            margin: 0 auto 35px;
+            text-align: center;
+        }
+
+        .trip-description p {
+            color: #493126;
+            font-size: 15px;
+            line-height: 2;
+        }
+
+        .trip-details {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .trip-detail {
+            background-color: #765344;
+            color: #F3EBDD;
+            padding: 12px 22px;
+            border-radius: 25px;
+            font-size: 13px;
+        }
+
+        /* TRIP GALLERY */
+        .trip-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .trip-card {
+            background-color: #F3EBDD;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .trip-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .trip-card h3 {
+            color: #493126;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            margin: 12px 5px 5px;
+        }
+
+        .trip-card p {
+            color: #765344;
+            font-size: 13px;
+            margin: 0 5px 8px;
+        }
+
+        /* CLOSING SECTION */
+        .family-closing {
+            text-align: center;
+            background-color: #493126;
+            padding: 65px 20px;
+        }
+
+        .family-closing h2 {
+            color: #F3EBDD;
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .family-closing p {
+            color: #D6BFA8;
+            max-width: 650px;
+            margin: auto;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #2B1B16;
+            color: #D6BFA8;
+            text-align: center;
+            padding: 22px;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media screen and (max-width: 950px) {
+            .family-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media screen and (max-width: 650px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .page-intro h1 {
+                font-size: 32px;
+            }
+
+            .family-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .activities-container,
+            .trip-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .main-family-photo img {
+                height: 280px;
+            }
+
+            .trip-card img {
+                height: 230px;
+            }
+        }
+
+        @media screen and (max-width: 420px) {
+            .family-container {
+                grid-template-columns: 1fr;
+            }
+
+            .family-image {
+                height: 300px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header>
+        <div class="logo">MIRA.</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="education.html">Education</a>
+            <a href="experience.html">Experience</a>
+            <a href="family.html">Family</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="skills.html">Skills</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- PAGE INTRODUCTION -->
+    <div class="page-intro">
+        <p class="subtitle">A LITTLE PIECE OF MY LIFE</p>
+        <h1>My Family</h1>
+        <p>
+            Family is not just an important part of my life.
+            They are my home, my happiness and my biggest support system.
+        </p>
+    </div>
+
+
+    <!-- FAMILY INTRODUCTION -->
+    <section>
+        <div class="family-intro">
+
+            <div class="section-heading">
+                <span>ABOUT MY FAMILY</span>
+                <h2>My Small Happy Family</h2>
+                <p>Four people, one special bond.</p>
+            </div>
+
+            <p>
+                I come from a small family of four members, including myself.
+                I am the second child in the family and have one older sister.
+                Although my family is small, they mean a lot to me.
+                Each member has an important place in my life.
+            </p>
+
+            <p>
+                My family has always been a source of love, encouragement
+                and support. I feel grateful to have them in my life because
+                they are the people I can always count on.
+            </p>
+
+            <div class="family-quote">
+                "Family is where life begins and love never ends."
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FAMILY PHOTO -->
+    <section class="family-photo-section">
+
+        <div class="section-heading">
+            <span>OUR MEMORIES</span>
+            <h2>My Family Picture</h2>
+            <p>A special moment captured together.</p>
+        </div>
+
+        <div class="main-family-photo">
+            <img src="images/family.jpg" alt="My Family Picture">
+            <p class="photo-caption">
+                A memorable picture with my beloved family.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- FAMILY MEMBERS -->
+    <section class="family-members">
+
+        <div class="section-heading">
+            <span>THE PEOPLE I LOVE</span>
+            <h2>Meet My Family</h2>
+            <p>Get to know the special people in my life.</p>
+        </div>
+
+        <div class="family-container">
+
+            <!-- FATHER -->
+            <div class="family-card">
+                <div class="family-image">
+                    <img src="images/father.jpg" alt="My Father">
+                </div>
+
+                <div class="family-info">
+                    <span class="family-role">FATHER</span>
+                    <h3>Azmi bin Omar</h3>
+                    <p>59 years old</p>
+                    <p>Occupation: Factory Worker</p>
+                </div>
+            </div>
+
+            <!-- MOTHER -->
+            <div class="family-card">
+                <div class="family-image">
+                    <img src="images/mother.jpg" alt="My Mother">
+                </div>
+
+                <div class="family-info">
+                    <span class="family-role">MOTHER</span>
+                    <h3>Rafidah binti Ayim</h3>
+                    <p>49 years old</p>
+                    <p>Occupation: Homemaker</p>
+                </div>
+            </div>
+
+            <!-- OLDER SISTER -->
+            <div class="family-card">
+                <div class="family-image">
+                    <img src="images/sister.jpg" alt="My Older Sister">
+                </div>
+
+                <div class="family-info">
+                    <span class="family-role">OLDER SISTER</span>
+                    <h3>Nurul Huda binti Azmi</h3>
+                    <p>24 years old</p>
+                    <p>Student at ILKKM Kuala Lumpur</p>
+                </div>
+            </div>
+
+            <!-- MYSELF -->
+            <div class="family-card">
+                <div class="family-image">
+                    <img src="images/mira.jpg" alt="Myself">
+                </div>
+
+                <div class="family-info">
+                    <span class="family-role">ME</span>
+                    <h3>Amirah Syafiqah</h3>
+                    <p>Second Child</p>
+                    <p>Diploma in Information Management, UiTM</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FAMILY BOND -->
+    <section class="family-bond">
+
+        <div class="section-heading">
+            <span>OUR RELATIONSHIP</span>
+            <h2>Our Family Bond</h2>
+            <p>The little things that make our family special.</p>
+        </div>
+
+        <div class="bond-content">
+
+            <p>
+                My family enjoys spending time together whenever we have
+                free time. We usually go out together every week to relax,
+                enjoy different places and spend quality time with one another.
+            </p>
+
+            <p>
+                Besides going out, we also enjoy doing household activities
+                together. One of our usual activities is cleaning and tidying
+                up the house through gotong-royong. These simple activities
+                allow us to help one another and strengthen our family bond.
+            </p>
+
+            <div class="bond-highlight">
+                "It is not about how big a family is, but how much love
+                and happiness we share together."
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FAMILY ACTIVITIES -->
+    <section>
+
+        <div class="section-heading">
+            <span>TIME TOGETHER</span>
+            <h2>Our Family Activities</h2>
+            <p>Simple activities that bring us closer.</p>
+        </div>
+
+        <div class="activities-container">
+
+            <div class="activity-card">
+                <div class="activity-icon">♡</div>
+                <h3>Going Out Together</h3>
+                <p>
+                    We enjoy going out together every week.
+                    It gives us time to relax, explore different places
+                    and create happy memories as a family.
+                </p>
+            </div>
+
+            <div class="activity-card">
+                <div class="activity-icon">⌂</div>
+                <h3>Family Gotong-Royong</h3>
+                <p>
+                    We also spend time cleaning and organising
+                    our home together. Everyone helps with different
+                    tasks to keep our house comfortable.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CAMERON HIGHLANDS TRIP -->
+    <section class="trip-section">
+
+        <div class="section-heading">
+            <span>A SPECIAL FAMILY MEMORY</span>
+            <h2>Our Trip to Cameron Highlands</h2>
+            <p>A three-day, two-night family vacation.</p>
+        </div>
+
+        <div class="trip-description">
+
+            <p>
+                One of my memorable family experiences was our trip
+                to Cameron Highlands for three days and two nights.
+                During the trip, we visited several interesting places,
+                enjoyed different activities and tried various local foods.
+            </p>
+
+            <p>
+                We visited a tea plantation, a sheep and alpaca farm,
+                beautiful gardens and Cameron Centrum Night Market.
+                We also enjoyed trying different foods and desserts
+                and bought some local products to bring home.
+                It was a wonderful experience because everyone
+                enjoyed the trip together.
+            </p>
+
+            <div class="trip-details">
+                <div class="trip-detail">3 Days 2 Nights</div>
+                <div class="trip-detail">Cameron Highlands</div>
+                <div class="trip-detail">Family Vacation</div>
+            </div>
+
+        </div>
+
+
+        <!-- TRIP PHOTO GALLERY -->
+        <div class="trip-gallery">
+
+            <div class="trip-card">
+                <img src="images/cameron1.jpg"
+                     alt="Cameron Highlands Tea Plantation">
+
+                <h3>Tea Plantation</h3>
+                <p>
+                    Enjoying the beautiful green tea plantation
+                    and cool weather.
+                </p>
+            </div>
+
+            <div class="trip-card">
+                <img src="images/cameron2.jpg"
+                     alt="Sheep and Alpaca Farm">
+
+                <h3>Sheep and Alpaca Farm</h3>
+                <p>
+                    Visiting the farm and seeing the sheep
+                    and alpacas.
+                </p>
+            </div>
+
+            <div class="trip-card">
+                <img src="images/cameron3.jpg"
+                     alt="Cameron Centrum Night Market">
+
+                <h3>Cameron Centrum Night Market</h3>
+                <p>
+                    Exploring the night market and trying
+                    different foods and desserts.
+                </p>
+            </div>
+
+            <div class="trip-card">
+                <img src="images/cameron4.jpg"
+                     alt="Family Trip to Cameron Highlands">
+
+                <h3>Family Memories</h3>
+                <p>
+                    Capturing beautiful moments during
+                    our family vacation.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING SECTION -->
+    <div class="family-closing">
+
+        <h2>Forever My Favourite People</h2>
+
+        <p>
+            No matter where life takes me, my family will always
+            have a special place in my heart. I appreciate every
+            moment we spend together and hope to create many
+            more beautiful memories with them.
+        </p>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 Amirah Syafiqah Binti Azmi |
+            Personal Website
+        </p>
+        <p>Designed and developed by Amirah Syafiqah.</p>
+    </footer>
+
+</body>
+</html>

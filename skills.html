@@ -1,0 +1,517 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skills | Mira's Personal Website</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #E9DED0;
+            color: #493126;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            background: #2B1B16;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #F3EBDD;
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 17px;
+        }
+
+        nav a {
+            color: #F3EBDD;
+            text-decoration: none;
+            font-size: 12px;
+        }
+
+        nav a:hover {
+            color: #C5A78D;
+        }
+
+        .page-heading {
+            text-align: center;
+            padding: 65px 20px 45px;
+        }
+
+        .page-heading span {
+            color: #947665;
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+        .page-heading h1 {
+            font-family: Georgia, serif;
+            font-size: 42px;
+            color: #2B1B16;
+            margin: 12px 0;
+        }
+
+        .page-heading p {
+            color: #806858;
+            font-size: 14px;
+        }
+
+        .skills-container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 20px 25px 70px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin: 35px 0 25px;
+        }
+
+        .section-heading span {
+            color: #947665;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            color: #2B1B16;
+            margin: 10px 0;
+        }
+
+        /* SKILL CARDS */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: #F3EBDD;
+            padding: 25px 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 18px #49312612;
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-6px);
+            background: #D6BFA8;
+        }
+
+        .skill-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .skill-card h3 {
+            font-family: Georgia, serif;
+            color: #493126;
+            font-size: 19px;
+        }
+
+        .skill-card p {
+            color: #765344;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* TECHNICAL SKILLS */
+        .technical-section {
+            background: #2B1B16;
+            color: #F3EBDD;
+            padding: 35px;
+            border-radius: 18px;
+            margin-top: 55px;
+        }
+
+        .technical-section h2 {
+            font-family: Georgia, serif;
+            text-align: center;
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        .technical-section > p {
+            text-align: center;
+            color: #D6BFA8;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .technical-item {
+            margin-bottom: 23px;
+        }
+
+        .technical-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .progress-bar {
+            height: 9px;
+            background: #765344;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: #D6BFA8;
+            border-radius: 20px;
+        }
+
+        /* LANGUAGE */
+        .language-section {
+            margin-top: 55px;
+        }
+
+        .language-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .language-card {
+            background: #D6BFA8;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .language-card h3 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            margin: 5px 0;
+        }
+
+        .language-card p {
+            color: #765344;
+            font-size: 13px;
+        }
+
+        /* PERSONAL QUALITIES */
+        .qualities {
+            background: #F3EBDD;
+            padding: 30px;
+            border-radius: 18px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .qualities h2 {
+            font-family: Georgia, serif;
+            font-size: 27px;
+        }
+
+        .quality-tags {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .quality-tags span {
+            background: #493126;
+            color: #F3EBDD;
+            padding: 11px 18px;
+            border-radius: 25px;
+            font-size: 13px;
+        }
+
+        footer {
+            background: #2B1B16;
+            color: #D6BFA8;
+            text-align: center;
+            padding: 25px;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        /* FADE-IN ANIMATION */
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 700px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .page-heading h1 {
+                font-size: 32px;
+            }
+
+            .skills-container {
+                padding: 15px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .language-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .technical-section {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="fade-in">
+
+        <div class="logo">MIRA.</div>
+
+        <nav>
+            <a href="index.html">HOME</a>
+            <a href="biodata.html">BIODATA</a>
+            <a href="education.html">EDUCATION</a>
+            <a href="experience.html">EXPERIENCE</a>
+            <a href="skills.html">SKILLS</a>
+            <a href="family.html">FAMILY</a>
+            <a href="gallery.html">GALLERY</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+
+    </header>
+
+    <!-- PAGE HEADING -->
+    <section class="page-heading fade-in">
+
+        <span>MY ABILITIES & STRENGTHS</span>
+
+        <h1>My Skills</h1>
+
+        <p>A collection of skills I have learned and developed.</p>
+
+    </section>
+
+    <main class="skills-container">
+
+        <!-- SOFT SKILLS -->
+        <section class="fade-in">
+
+            <div class="section-heading">
+                <span>01 / PERSONAL ABILITIES</span>
+                <h2>Soft Skills</h2>
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">💬</div>
+                    <h3>Communication</h3>
+                    <p>
+                        Able to communicate with others
+                        and share information clearly.
+                    </p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">🤝</div>
+                    <h3>Teamwork</h3>
+                    <p>
+                        Able to cooperate with others
+                        when completing group tasks.
+                    </p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">⏰</div>
+                    <h3>Time Management</h3>
+                    <p>
+                        Able to organise tasks and
+                        manage time responsibly.
+                    </p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">💡</div>
+                    <h3>Problem Solving</h3>
+                    <p>
+                        Willing to learn and find ways
+                        to handle challenges.
+                    </p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">🎨</div>
+                    <h3>Creativity</h3>
+                    <p>
+                        Interested in creating designs
+                        and exploring new ideas.
+                    </p>
+                </div>
+
+                <div class="skill-card fade-in">
+                    <div class="skill-icon">📋</div>
+                    <h3>Organisation</h3>
+                    <p>
+                        Able to arrange information
+                        and manage documents neatly.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COMPUTER SKILLS -->
+        <section class="technical-section fade-in">
+
+            <h2>Computer & Technical Skills</h2>
+
+            <p>
+                Digital tools and applications that I have experience using.
+            </p>
+
+            <div class="technical-item">
+                <div class="technical-label">
+                    <span>Microsoft Word</span>
+                    <span>Familiar</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 75%;"></div>
+                </div>
+            </div>
+
+            <div class="technical-item">
+                <div class="technical-label">
+                    <span>Microsoft Excel</span>
+                    <span>Familiar</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 65%;"></div>
+                </div>
+            </div>
+
+            <div class="technical-item">
+                <div class="technical-label">
+                    <span>Canva</span>
+                    <span>Familiar</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 80%;"></div>
+                </div>
+            </div>
+
+            <div class="technical-item">
+                <div class="technical-label">
+                    <span>Basic HTML & CSS</span>
+                    <span>Learning</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" style="width: 45%;"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- LANGUAGE -->
+        <section class="language-section fade-in">
+
+            <div class="section-heading">
+                <span>02 / COMMUNICATION</span>
+                <h2>Language Skills</h2>
+            </div>
+
+            <div class="language-grid">
+
+                <div class="language-card fade-in">
+                    <h3>Bahasa Melayu</h3>
+                    <p>Fluent</p>
+                </div>
+
+                <div class="language-card fade-in">
+                    <h3>English</h3>
+                    <p>Intermediate</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PERSONAL QUALITIES -->
+        <section class="qualities fade-in">
+
+            <h2>Personal Qualities</h2>
+
+            <p>
+                Some qualities that describe my attitude
+                towards learning and working.
+            </p>
+
+            <div class="quality-tags">
+                <span>Responsible</span>
+                <span>Hardworking</span>
+                <span>Willing to Learn</span>
+                <span>Adaptable</span>
+                <span>Organised</span>
+                <span>Creative</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="fade-in">
+
+        <p>© 2026 Mira's Personal Website</p>
+        <p>Designed by Amirah Syafiqah Binti Azmi</p>
+
+    </footer>
+
+</body>
+</html>
+
+
+

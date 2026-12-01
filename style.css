@@ -1,0 +1,1291 @@
+
+/* =========================================
+   MIRA'S PERSONAL WEBSITE
+   DARK CHOCOLATE AESTHETIC
+========================================= */
+
+:root {
+    --dark-chocolate: #2B1B16;
+    --mocha: #493126;
+    --coffee: #765344;
+    --latte: #D6BFA8;
+    --cream: #F3EBDD;
+    --light-bg: #E9DED0;
+}
+
+
+/* =========================================
+   GENERAL
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--dark-chocolate);
+    color: var(--cream);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+header {
+    background-color: var(--mocha);
+    color: var(--cream);
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+header p {
+    color: var(--latte);
+    font-size: 15px;
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+nav a {
+    color: var(--cream);
+    text-decoration: none;
+    background-color: var(--coffee);
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background-color: var(--latte);
+    color: var(--dark-chocolate);
+}
+
+
+/* =========================================
+   MAIN
+========================================= */
+
+main {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+    padding: 25px 0;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+h3 {
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+
+/* =========================================
+   HOME PAGE
+========================================= */
+
+.hero {
+    text-align: center;
+    padding: 55px 20px;
+    background-color: var(--cream);
+    color: var(--mocha);
+    border: 2px solid var(--latte);
+    border-radius: 22px;
+    margin: 25px 0;
+}
+
+
+/* HOME PROFILE PICTURE */
+
+.profile-image img {
+    width: 150px !important;
+    height: 150px !important;
+    max-width: 150px !important;
+    min-width: 150px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    padding: 5px;
+    border: 4px solid var(--coffee) !important;
+    border-radius: 50% !important;
+    background-color: var(--cream);
+    outline: 3px solid var(--latte);
+    outline-offset: 4px;
+    box-shadow: 0 6px 18px rgba(43, 27, 22, 0.25);
+}
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 4px solid var(--latte) !important;
+    outline: 3px solid var(--mocha);
+    outline-offset: 4px;
+
+    border-radius: 30% !important;
+
+    padding: 3px;
+    background-color: var(--cream);
+
+    box-shadow: 0 5px 15px rgba(43, 27, 22, 0.3);
+
+    display: block;
+    margin: 0 auto 25px;
+
+    transition: 0.3s ease;
+}
+
+
+/* PROFILE PICTURE HOVER */
+
+.hero img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 7px 18px rgba(43, 27, 22, 0.4);
+}
+
+
+/* HOME HEADING */
+
+.hero h1 {
+    font-size: 36px;
+    color: var(--mocha);
+}
+
+
+/* HOME PARAGRAPH */
+
+.hero p {
+    font-size: 17px;
+    color: var(--coffee);
+    line-height: 1.7;
+}
+
+
+/* HOME CARD */
+
+.card {
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--latte);
+    margin: 20px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* HOME BUTTON */
+
+.button {
+    display: inline-block;
+    background-color: var(--coffee);
+    color: var(--cream);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    margin-top: 10px;
+    transition: 0.3s ease;
+}
+
+.button:hover {
+    background-color: var(--mocha);
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   HOME PAGE - RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 500px) {
+
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .hero img {
+        width: 44px !important;
+        height: 44px !important;
+        min-width: 44px;
+        max-width: 44px !important;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .button {
+        padding: 9px 18px;
+    }
+
+}
+/* =========================================
+   BIODATA PAGE
+========================================= */
+
+.biodata-intro {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.biodata-intro h1 {
+    color: var(--cream);
+    font-size: 35px;
+}
+
+.biodata-intro p {
+    color: var(--latte);
+}
+
+
+/* PROFILE SECTION */
+
+.profile-section {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 30px;
+    border: 2px solid var(--latte);
+    border-radius: 18px;
+    margin: 25px 0;
+}
+
+.profile-image {
+    flex-shrink: 0;
+    text-align: center;
+}
+
+
+/* BIODATA PROFILE PICTURE */
+
+.profile-image img {
+    width: 150px !important;
+    height: 150px !important;
+    max-width: 150px !important;
+    min-width: 150px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    padding: 5px;
+    border: 4px solid var(--coffee) !important;
+    border-radius: 50% !important;
+    background-color: var(--cream);
+    outline: 3px solid var(--latte);
+    outline-offset: 4px;
+    box-shadow: 0 6px 18px rgba(43, 27, 22, 0.25);
+}
+
+.profile-text {
+    flex: 1;
+}
+
+.profile-text h2 {
+    color: var(--mocha);
+    margin-bottom: 12px;
+}
+
+
+/* PERSONAL INFORMATION */
+
+.information-section,
+.about-section,
+.favourite-section,
+.music-section,
+.movie-section,
+.hobby-section {
+    margin: 45px 0;
+}
+
+.information-section h2,
+.about-section h2,
+.favourite-section h2,
+.music-section h2,
+.movie-section h2,
+.hobby-section h2 {
+    text-align: center;
+    color: var(--cream);
+    margin-bottom: 22px;
+}
+
+.biodata-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--cream);
+    color: var(--mocha);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.biodata-table th,
+.biodata-table td {
+    padding: 14px;
+    border: 1px solid var(--latte);
+    text-align: left;
+}
+
+.biodata-table th {
+    width: 35%;
+    background-color: var(--latte);
+}
+
+
+/* ABOUT MYSELF */
+
+.about-section {
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 30px;
+    border-radius: 18px;
+    line-height: 1.8;
+}
+
+.about-section h2 {
+    color: var(--mocha);
+}
+
+
+/* FAVOURITES */
+
+.favourite-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.favourite-card {
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 22px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid var(--latte);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+}
+
+.favourite-card h3 {
+    color: var(--coffee);
+}
+
+.favourite-card img {
+    width: 100%;
+    max-width: 220px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   MUSIC GENRES - SPOTIFY
+========================================= */
+
+.section-description {
+    text-align: center;
+    color: var(--latte);
+    margin-bottom: 25px;
+}
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.music-card {
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 20px;
+    border-radius: 18px;
+    border: 2px solid var(--latte);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.music-card:hover {
+    transform: translateY(-5px);
+}
+
+.music-card h3 {
+    color: var(--mocha);
+    margin-bottom: 10px;
+}
+
+.music-card p {
+    color: var(--coffee);
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.music-card iframe {
+    display: block;
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   MOVIE SECTION
+========================================= */
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+    align-items: stretch;
+}
+
+.movie-card {
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 18px;
+    border-radius: 18px;
+    border: 1px solid var(--latte);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.movie-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.18);
+}
+
+.movie-card img {
+    width: 100%;
+    max-width: 100%;
+    height: 194px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 12px;
+    display: block;
+}
+
+.movie-card h3 {
+    margin-top: 16px;
+    margin-bottom: 10px;
+    color: var(--mocha);
+    font-size: 19px;
+}
+
+.movie-card p {
+    color: var(--coffee);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* VIDEO SECTION */
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-top: 18px;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: #24160F;
+}
+
+.video-container iframe,
+.video-container video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 14px;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   HOBBIES
+========================================= */
+
+.hobby-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.hobby-card {
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 25px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid var(--latte);
+    transition: 0.3s;
+}
+
+.hobby-card:hover {
+    transform: translateY(-5px);
+}
+
+.hobby-card h3 {
+    color: var(--coffee);
+}
+
+
+/* =========================================
+   GALLERY PAGE
+========================================= */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    max-width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid var(--latte);
+    transition: 0.3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.03);
+}
+
+
+/* =========================================
+   EXPERIENCE AND EDUCATION
+========================================= */
+
+.timeline-card,
+.experience-card,
+.education-card,
+.achievement-card,
+.activity-card {
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 16px;
+    border: 1px solid var(--latte);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
+}
+
+.timeline-card h3,
+.experience-card h3,
+.education-card h3 {
+    color: var(--coffee);
+}
+
+
+/* GENERAL IMAGE SIZE FOR TIMELINE AND EDUCATION */
+
+.timeline-card img,
+.education-card img,
+.achievement-card img,
+.activity-card img {
+    width: 100%;
+    max-width: 350px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 12px 0;
+    display: block;
+}
+
+
+/* =========================================
+   SKILLS PAGE
+========================================= */
+
+.skill-card {
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 20px;
+    margin: 15px 0;
+    border-radius: 14px;
+}
+
+.skill-bar {
+    width: 100%;
+    height: 12px;
+    background-color: var(--latte);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress {
+    height: 100%;
+    background: #D6BFA8;
+    border-radius: 20px;
+    width: 0;
+    animation: fillBar 2s ease forwards;
+}
+
+
+/* SKILL BAR ANIMATION */
+
+@keyframes fillBar {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: var(--skill-width);
+    }
+}
+
+
+/* =========================================
+   CONTACT PAGE
+========================================= */
+
+.contact-card {
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 16px;
+}
+
+.contact-card a {
+    color: var(--coffee);
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--latte);
+    border-radius: 8px;
+    margin: 8px 0 15px;
+    font-family: Arial, sans-serif;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--coffee);
+}
+
+button {
+    background-color: var(--coffee);
+    color: var(--cream);
+    padding: 12px 25px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--mocha);
+}
+
+
+/* =========================================
+   DIGITAL CLOCK
+========================================= */
+
+#digital-clock {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--mocha);
+    background-color: var(--latte);
+    padding: 12px 25px;
+    display: inline-block;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer {
+    background-color: var(--mocha);
+    color: var(--cream);
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 50px;
+}
+
+footer p {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   EXPERIENCE PAGE
+===================================== */
+
+.experience-section {
+    margin: 45px 0;
+}
+
+.experience-section > h2,
+.experience-gallery > h2 {
+    color: var(--cream);
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+
+/* EXPERIENCE CARD */
+
+.experience-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 25px;
+    border: 2px solid var(--latte);
+    border-radius: 18px;
+    margin: 20px 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+
+/* EXPERIENCE PHOTO */
+
+.experience-photo {
+    flex: 0 0 260px;
+    width: 260px;
+    max-width: 260px;
+    height: 220px;
+    overflow: hidden;
+    border: 4px solid var(--latte);
+    border-radius: 15px;
+    background-color: var(--cream);
+}
+
+.experience-photo img {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border: none;
+    border-radius: 10px;
+    padding: 0;
+    margin: 0;
+}
+
+
+/* EXPERIENCE DETAILS */
+
+.experience-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.experience-details h3 {
+    color: var(--coffee);
+    margin: 15px 0 8px;
+}
+
+.experience-details ul {
+    padding-left: 22px;
+    margin-bottom: 18px;
+}
+
+.experience-details li {
+    margin-bottom: 8px;
+}
+
+
+/* INTERNSHIP GALLERY */
+
+.experience-gallery {
+    margin: 50px 0;
+    text-align: center;
+}
+
+.experience-gallery > p {
+    color: var(--latte);
+    margin-bottom: 25px;
+}
+
+.experience-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.experience-gallery-card {
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 20px;
+    border: 2px solid var(--latte);
+    border-radius: 18px;
+    text-align: left;
+    min-width: 0;
+}
+
+.experience-gallery-card img {
+    width: 100%;
+    max-width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    border: 4px solid var(--latte);
+    border-radius: 12px;
+    padding: 0;
+    margin: 0 0 15px;
+}
+
+.experience-gallery-card h3 {
+    color: var(--mocha);
+}
+
+.experience-gallery-card p {
+    color: var(--coffee);
+}
+
+
+/* =====================================
+   EDUCATION PAGE
+===================================== */
+
+.education-section,
+.education-achievement-section,
+.education-activities-section {
+    margin: 45px 0;
+}
+
+.education-section > h2,
+.education-achievement-section > h2,
+.education-activities-section > h2,
+.education-reflection > h2 {
+    text-align: center;
+    color: var(--cream);
+    margin-bottom: 25px;
+}
+
+
+/* SCHOOL CARD */
+
+.education-school-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 25px;
+    border: 2px solid var(--latte);
+    border-radius: 18px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+.education-school-image {
+    flex: 0 0 280px;
+}
+
+.education-school-image img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border: 4px solid var(--latte);
+    border-radius: 14px;
+    padding: 4px;
+    background-color: var(--cream);
+}
+
+.education-school-details {
+    flex: 1;
+}
+
+.education-school-details h3,
+.education-university-details h3 {
+    color: var(--coffee);
+    font-size: 25px;
+    margin: 10px 0 15px;
+}
+
+.education-school-details p,
+.education-university-details p {
+    margin-bottom: 10px;
+}
+
+.education-school-details ul {
+    padding-left: 22px;
+    margin-bottom: 15px;
+}
+
+.education-year {
+    display: inline-block;
+    background-color: var(--mocha);
+    color: var(--cream);
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+
+/* UNIVERSITY CARD */
+
+.education-university-card {
+    background-color: var(--mocha);
+    color: var(--cream);
+    padding: 30px;
+    border: 2px solid var(--coffee);
+    border-radius: 18px;
+    margin-bottom: 30px;
+}
+
+.education-university-details h3 {
+    color: var(--latte);
+}
+
+
+/* ACHIEVEMENT CARDS */
+
+.education-achievement-card,
+.education-activity-card {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background-color: var(--cream);
+    color: var(--mocha);
+    padding: 25px;
+    border: 2px solid var(--latte);
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+.education-achievement-image,
+.education-activity-image {
+    flex: 0 0 220px;
+}
+
+.education-achievement-image img,
+.education-activity-image img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border: 4px solid var(--latte);
+    border-radius: 14px;
+    padding: 4px;
+    background-color: var(--cream);
+}
+
+.education-achievement-details,
+.education-activity-details {
+    flex: 1;
+}
+
+.education-achievement-details h3,
+.education-activity-details h3 {
+    color: var(--coffee);
+    margin-bottom: 12px;
+}
+
+
+/* PLACEHOLDER */
+
+.education-achievement-placeholder,
+.education-activity-placeholder {
+    width: 100%;
+    height: 260px;
+    background-color: var(--mocha);
+    color: var(--cream);
+    border: 4px solid var(--latte);
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+
+/* REFLECTION */
+
+.education-reflection {
+    background-color: var(--latte);
+    color: var(--mocha);
+    padding: 30px;
+    border-radius: 18px;
+    margin: 45px 0;
+    text-align: center;
+}
+
+.education-reflection h2 {
+    color: var(--mocha);
+}
+
+
+/* =========================================
+   LOCAL MP4 MOVIE VIDEOS
+========================================= */
+
+.video-container {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: var(--dark-chocolate);
+    margin-top: 10px;
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    background-color: var(--dark-chocolate);
+    border-radius: 12px;
+}
+
+
+/* =========================================
+   EXPERIENCE CARDS SCROLL REVEAL
+========================================= */
+
+.internship-card {
+    opacity: 0;
+    transform: translateY(45px);
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.internship-card.show-card {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.internship-card.show-card:hover {
+    transform: translateY(-6px);
+}
+
+
+/* =========================================
+   FADE-IN ANIMATION
+========================================= */
+
+.fade-in {
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================
+   TYPING ANIMATION
+========================================= */
+
+.typing {
+    width: 15ch;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid var(--mocha);
+    animation: typing 3s steps(15), blink 0.7s infinite;
+}
+
+@keyframes typing {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 15ch;
+    }
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media screen and (max-width: 768px) {
+
+    .movie-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+}
+
+
+@media screen and (max-width: 700px) {
+
+    main {
+        width: 92%;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    nav {
+        gap: 7px;
+    }
+
+    nav a {
+        font-size: 12px;
+        padding: 8px 11px;
+    }
+
+    .profile-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 18px;
+    }
+
+    .profile-image img {
+        width: 130px !important;
+        height: 130px !important;
+        min-width: 130px;
+        max-width: 130px !important;
+    }
+
+    .hero img {
+        width: 110px !important;
+        height: 110px !important;
+        min-width: 110px;
+        max-width: 110px !important;
+    }
+
+    .music-grid,
+    .favourite-grid,
+    .hobby-grid,
+    .movie-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .biodata-table th,
+    .biodata-table td {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .experience-card {
+        flex-direction: column;
+    }
+
+    .experience-photo {
+        flex: none;
+        width: 100%;
+        max-width: 100%;
+        height: 220px;
+    }
+
+    .experience-gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .education-school-card,
+    .education-achievement-card,
+    .education-activity-card {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .education-school-image,
+    .education-achievement-image,
+    .education-activity-image {
+        flex: auto;
+        width: 100%;
+    }
+
+    .education-school-image img {
+        height: 200px;
+    }
+
+    .education-achievement-image img,
+    .education-activity-image img {
+        height: 230px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .fade-in {
+        animation: none;
+    }
+
+    .internship-card {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+

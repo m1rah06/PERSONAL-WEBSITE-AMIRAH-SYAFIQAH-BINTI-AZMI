@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gallery | Mira's Personal Website</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #3B241A;
+            color: #F3EBDD;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        header {
+            background-color: #2B1B16;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #F3EBDD;
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: #D6BFA8;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: white;
+            border-bottom: 1px solid #D6BFA8;
+        }
+
+        /* HERO */
+        .gallery-hero {
+            text-align: center;
+            padding: 85px 20px;
+            background-color: #493126;
+        }
+
+        .gallery-hero span {
+            color: #D6BFA8;
+            letter-spacing: 4px;
+            font-size: 12px;
+        }
+
+        .gallery-hero h1 {
+            font-family: Georgia, serif;
+            font-size: 48px;
+            margin: 15px 0;
+        }
+
+        .gallery-hero p {
+            color: #D6BFA8;
+            max-width: 650px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+        /* INTRODUCTION */
+        .gallery-intro {
+            max-width: 800px;
+            margin: auto;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .gallery-intro h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .gallery-intro p {
+            color: #D6BFA8;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* CATEGORY NAVIGATION */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 10px 20px 40px;
+        }
+
+        .category-nav a {
+            color: #F3EBDD;
+            text-decoration: none;
+            background-color: #765344;
+            padding: 9px 17px;
+            border-radius: 25px;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .category-nav a:hover {
+            background-color: #D6BFA8;
+            color: #2B1B16;
+        }
+
+        /* GALLERY SECTIONS */
+        .gallery-section {
+            padding: 55px 8%;
+        }
+
+        .gallery-section:nth-of-type(even) {
+            background-color: #493126;
+        }
+
+        .section-heading {
+            margin-bottom: 30px;
+        }
+
+        .section-heading span {
+            color: #D6BFA8;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-top: 8px;
+        }
+
+        .section-heading p {
+            color: #D6BFA8;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* PHOTO GRID */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .photo-card {
+            background-color: #F3EBDD;
+            padding: 10px;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .photo-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            border-radius: 8px;
+            transition: 0.4s;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .photo-card h3 {
+            color: #493126;
+            font-family: Georgia, serif;
+            font-size: 17px;
+            margin: 12px 5px 3px;
+        }
+
+        .photo-card p {
+            color: #765344;
+            font-size: 12px;
+            margin: 0 5px 8px;
+        }
+
+        /* FEATURED MEMORY */
+        .featured-memory {
+            padding: 65px 8%;
+            background-color: #E9DED0;
+            color: #2B1B16;
+            text-align: center;
+        }
+
+        .featured-memory h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .featured-memory p {
+            color: #765344;
+            max-width: 650px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        .featured-image {
+            max-width: 750px;
+            margin: 30px auto 0;
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border: 10px solid #D6BFA8;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* CLOSING */
+        .gallery-closing {
+            text-align: center;
+            padding: 65px 20px;
+            background-color: #493126;
+        }
+
+        .gallery-closing h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .gallery-closing p {
+            color: #D6BFA8;
+            max-width: 650px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #2B1B16;
+            color: #D6BFA8;
+            text-align: center;
+            padding: 22px;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 850px) {
+            .photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .gallery-hero h1 {
+                font-size: 36px;
+            }
+
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-card img {
+                height: 280px;
+            }
+
+            .featured-image img {
+                height: 260px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="logo">MIRA.</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="education.html">Education</a>
+            <a href="experience.html">Experience</a>
+            <a href="family.html">Family</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="skills.html">Skills</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- HERO -->
+    <div class="gallery-hero">
+        <span>MY LIFE IN PICTURES</span>
+        <h1>My Gallery</h1>
+        <p>
+            A collection of little moments, special memories
+            and experiences that are part of my journey.
+        </p>
+    </div>
+
+
+    <!-- INTRODUCTION -->
+    <div class="gallery-intro">
+        <h2>Moments Worth Remembering</h2>
+
+        <p>
+            Every picture tells a story. This gallery contains
+            some of my favourite memories from different stages
+            of my life, including school, university, family,
+            friends and personal activities. These moments
+            remind me of the people I have met and the experiences
+            I have enjoyed along the way.
+        </p>
+    </div>
+
+
+    <!-- CATEGORY LINKS -->
+    <div class="category-nav">
+        <a href="#portraits">Portraits</a>
+        <a href="#school">School</a>
+        <a href="#uitm">UiTM</a>
+        <a href="#friends">Friends</a>
+        <a href="#activities">Activities</a>
+        <a href="#family">Family</a>
+        <a href="#hobbies">Hobbies</a>
+    </div>
+
+
+    <!-- PORTRAITS -->
+    <section class="gallery-section" id="portraits">
+
+        <div class="section-heading">
+            <span>01 / MYSELF</span>
+            <h2>My Portraits</h2>
+            <p>A few pictures of myself.</p>
+        </div>
+
+        <div class="photo-grid">
+
+            <div class="photo-card">
+                <img src="images/portrait1.jpg" alt="My Portrait 1">
+                <h3>Just Me</h3>
+                <p>A simple picture of myself.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/portrait2.jpg" alt="My Portrait 2">
+                <h3>Favourite Look</h3>
+                <p>A moment captured in my own style.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/portrait3.jpg" alt="My Portrait 3">
+                <h3>Little Moments</h3>
+                <p>Keeping memories through pictures.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SCHOOL MEMORIES -->
+    <section class="gallery-section" id="school">
+
+        <div class="section-heading">
+            <span>02 / SCHOOL LIFE</span>
+            <h2>School Memories</h2>
+            <p>Memories from my years at SMK Dang Anum.</p>
+        </div>
+
+        <div class="photo-grid">
+
+            <div class="photo-card">
+                <img src="images/school1.jpg" alt="School Memory 1">
+                <h3>School Days</h3>
+                <p>Memories during my secondary school years.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/school2.jpg" alt="School Memory 2">
+                <h3>School Friends</h3>
+                <p>Moments shared with my school friends.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/school3.jpg" alt="School Memory 3">
+                <h3>Memorable Moments</h3>
+                <p>Some unforgettable school experiences.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- UITM MEMORIES -->
+    <section class="gallery-section" id="uitm">
+
+        <div class="section-heading">
+            <span>03 / UNIVERSITY LIFE</span>
+            <h2>UiTM Memories</h2>
+            <p>My journey as a Diploma in Information Management student.</p>
+        </div>
+
+        <div class="photo-grid">
+
+            <div class="photo-card">
+                <img src="images/uitm1.jpg" alt="UiTM Memory 1">
+                <h3>Campus Life</h3>
+                <p>Everyday moments at UiTM Segamat.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/uitm2.jpg" alt="UiTM Memory 2">
+                <h3>University Friends</h3>
+                <p>Memories with my university friends.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/uitm3.jpg" alt="UiTM Memory 3">
+                <h3>Student Activities</h3>
+                <p>Experiences throughout my university life.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FRIENDS -->
+    <section class="gallery-section" id="friends">
+
+        <div class="section-heading">
+            <span>04 / FRIENDSHIP</span>
+            <h2>My Friends</h2>
+            <p>Good people make good memories.</p>
+        </div>
+
+        <div class="photo-grid">
+
+            <div class="photo-card">
+                <img src="images/friends1.jpg" alt="Friends Picture 1">
+                <h3>Good Company</h3>
+                <p>Spending time with people I enjoy being around.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/friends2.jpg" alt="Friends Picture 2">
+                <h3>Fun Together</h3>
+                <p>Laughing and enjoying little moments.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/friends3.jpg" alt="Friends Picture 3">
+                <h3>Friendship Memories</h3>
+                <p>Pictures that remind me of good times.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ACTIVITIES -->
+    <section class="gallery-section" id="activities">
+
+        <div class="section-heading">
+            <span>05 / EXPERIENCES</span>
+            <h2>Activities & Events</h2>
+            <p>Different activities and experiences I have joined.</p>
+        </div>
+
+        <div class="photo-grid">
+
+            <div class="photo-card">
+                <img src="images/activity1.jpg" alt="Activity 1">
+                <h3>Fun Run</h3>
+                <p>Enjoying an active and exciting experience.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/activity2.jpg" alt="Activity 2">
+                <h3>University Programme</h3>
+                <p>Taking part in university activities.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/activity3.jpg" alt="Activity 3">
+                <h3>Special Events</h3>
+                <p>Capturing moments from different events.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FAMILY -->
+    <section class="gallery-section" id="family">
+
+        <div class="section-heading">
+            <span>06 / MY HOME</span>
+            <h2>Family Moments</h2>
+            <p>My favourite people and the memories we share.</p>
+        </div>
+
+        <div class="photo-grid">
+
+            <div class="photo-card">
+                <img src="images/gallery-family1.jpg" alt="Family Memory 1">
+                <h3>Family Time</h3>
+                <p>Spending quality time together.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/gallery-family2.jpg" alt="Family Memory 2">
+                <h3>Family Outing</h3>
+                <p>Enjoying a day out with my family.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/gallery-family3.jpg" alt="Family Memory 3">
+                <h3>Special Memories</h3>
+                <p>Moments I will always treasure.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOBBIES -->
+    <section class="gallery-section" id="hobbies">
+
+        <div class="section-heading">
+            <span>07 / MY INTERESTS</span>
+            <h2>Things I Enjoy</h2>
+            <p>Little things that make my free time enjoyable.</p>
+        </div>
+
+        <div class="photo-grid">
+
+            <div class="photo-card">
+                <img src="images/hobby1.jpg" alt="Music Hobby">
+                <h3>Listening to Music</h3>
+                <p>Enjoying different music genres in my free time.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/hobby2.jpg" alt="Movie Hobby">
+                <h3>Watching Movies</h3>
+                <p>Relaxing with romance, horror and thriller movies.</p>
+            </div>
+
+            <div class="photo-card">
+                <img src="images/hobby3.jpg" alt="Relaxing Hobby">
+                <h3>Healing & Relaxing</h3>
+                <p>Taking time to unwind and enjoy different places.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED MEMORY -->
+    <section class="featured-memory">
+
+        <h2>Every Picture Has a Story</h2>
+
+        <p>
+            Some memories may seem simple, but they become special
+            when we look back at them. I hope to create more
+            meaningful experiences and capture many more moments
+            in the future.
+        </p>
+
+        <div class="featured-image">
+            <img src="images/featured.jpg" alt="My Favourite Memory">
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING -->
+    <div class="gallery-closing">
+
+        <h2>Thank You for Visiting My Gallery</h2>
+
+        <p>
+            These pictures are a small collection of my life,
+            the people around me and the experiences that have
+            shaped who I am today. Every memory is worth keeping.
+        </p>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 Amirah Syafiqah Binti Azmi |
+            Personal Website
+        </p>
+
+        <p>Designed and developed by Amirah Syafiqah.</p>
+    </footer>
+
+</body>
+</html>
+

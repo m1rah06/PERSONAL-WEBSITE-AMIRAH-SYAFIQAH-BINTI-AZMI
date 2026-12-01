@@ -1,0 +1,578 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Mira's Personal Website</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #3B241A;
+            color: #F3EBDD;
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        header {
+            background-color: #2B1B16;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #F3EBDD;
+            font-family: Georgia, serif;
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        nav a {
+            color: #D6BFA8;
+            text-decoration: none;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: white;
+            border-bottom: 1px solid #D6BFA8;
+        }
+
+        /* HERO */
+        .hero {
+            background-color: #493126;
+            text-align: center;
+            padding: 85px 20px;
+        }
+
+        .hero span {
+            color: #D6BFA8;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 45px;
+            margin: 15px 0;
+        }
+
+        .hero p {
+            color: #D6BFA8;
+            max-width: 650px;
+            margin: auto;
+            font-size: 15px;
+        }
+
+        /* INTRODUCTION */
+        .intro {
+            max-width: 800px;
+            margin: auto;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .intro h2 {
+            font-family: Georgia, serif;
+            font-size: 29px;
+            margin-bottom: 12px;
+        }
+
+        .intro p {
+            color: #D6BFA8;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* CONTACT SECTION */
+        .contact-section {
+            padding: 60px 8%;
+            background-color: #E9DED0;
+            color: #2B1B16;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading span {
+            color: #765344;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .section-heading h2 {
+            font-family: Georgia, serif;
+            font-size: 31px;
+            margin: 10px 0;
+        }
+
+        .section-heading p {
+            color: #765344;
+            font-size: 14px;
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .contact-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            background-color: #F3EBDD;
+            padding: 25px;
+            border-radius: 13px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-icon {
+            min-width: 48px;
+            height: 48px;
+            background-color: #765344;
+            color: #F3EBDD;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            font-size: 21px;
+        }
+
+        .contact-info h3 {
+            color: #493126;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .contact-info p,
+        .contact-info a {
+            color: #765344;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* SOCIAL MEDIA */
+        .social-section {
+            padding: 60px 20px;
+            text-align: center;
+            background-color: #3B241A;
+        }
+
+        .social-section h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .social-section p {
+            color: #D6BFA8;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .social-link {
+            display: inline-block;
+            background-color: #765344;
+            color: #F3EBDD;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .social-link:hover {
+            background-color: #D6BFA8;
+            color: #2B1B16;
+        }
+
+        /* CONTACT FORM */
+        .message-section {
+            background-color: #493126;
+            padding: 65px 20px;
+        }
+
+        .message-container {
+            max-width: 650px;
+            margin: auto;
+            background-color: #F3EBDD;
+            color: #2B1B16;
+            padding: 35px;
+            border-radius: 15px;
+        }
+
+        .message-container h2 {
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .message-container > p {
+            color: #765344;
+            text-align: center;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #493126;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D6BFA8;
+            border-radius: 7px;
+            background-color: #E9DED0;
+            color: #2B1B16;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: 2px solid #765344;
+        }
+
+        .submit-button {
+            width: 100%;
+            background-color: #765344;
+            color: #F3EBDD;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            background-color: #493126;
+        }
+
+        /* CLOSING */
+        .closing {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: #E9DED0;
+            color: #2B1B16;
+        }
+
+        .closing h2 {
+            font-family: Georgia, serif;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .closing p {
+            color: #765344;
+            max-width: 650px;
+            margin: auto;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #2B1B16;
+            color: #D6BFA8;
+            text-align: center;
+            padding: 22px;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE */
+        @media screen and (max-width: 700px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .message-container {
+                padding: 25px 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header>
+        <div class="logo">MIRA.</div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="biodata.html">Biodata</a>
+            <a href="education.html">Education</a>
+            <a href="experience.html">Experience</a>
+            <a href="family.html">Family</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="skills.html">Skills</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- HERO -->
+    <div class="hero">
+        <span>LET'S GET IN TOUCH</span>
+        <h1>Contact Me</h1>
+        <p>
+            Feel free to reach out to me through the contact
+            information and social media links below.
+        </p>
+    </div>
+
+
+    <!-- INTRODUCTION -->
+    <div class="intro">
+        <h2>I'd Love to Hear From You!</h2>
+
+        <p>
+            Thank you for visiting my personal website.
+            If you would like to connect, ask questions
+            or share something with me, you can contact
+            me through the details provided below.
+        </p>
+    </div>
+
+
+    <!-- CONTACT INFORMATION -->
+    <section class="contact-section">
+
+        <div class="section-heading">
+            <span>GET IN TOUCH</span>
+            <h2>My Contact Information</h2>
+            <p>Here are some ways to reach me.</p>
+        </div>
+
+        <div class="contact-container">
+
+            <!-- EMAIL -->
+            <div class="contact-card">
+                <div class="contact-icon">@</div>
+
+                <div class="contact-info">
+                    <h3>Email Address</h3>
+                    <a href="mailto:miaaaaaa081@gmail.com.my">
+                        miaaaaaa081@gmail.com.my
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- PHONE -->
+            <div class="contact-card">
+                <div class="contact-icon">☎</div>
+
+                <div class="contact-info">
+                    <h3>Phone Number</h3>
+                    <a href="tel:01118880036">
+                        011-1888 0036
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- INSTAGRAM -->
+            <div class="contact-card">
+                <div class="contact-icon">◎</div>
+
+                <div class="contact-info">
+                    <h3>Instagram</h3>
+                    <a href="https://www.instagram.com/myrahsyf/"
+                       target="_blank">
+                        @myrahsyf
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- LOCATION -->
+            <div class="contact-card">
+                <div class="contact-icon">⌖</div>
+
+                <div class="contact-info">
+                    <h3>Location</h3>
+                    <p>Merlimau, Jasin, Melaka, Malaysia</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SOCIAL MEDIA -->
+    <section class="social-section">
+
+        <h2>Let's Connect on Instagram</h2>
+
+        <p>
+            Follow my Instagram to see more of my pictures
+            and everyday moments.
+        </p>
+
+        <a class="social-link"
+           href="https://www.instagram.com/myrahsyf/"
+           target="_blank">
+            Visit My Instagram
+        </a>
+
+    </section>
+
+
+    <!-- MESSAGE FORM -->
+    <section class="message-section">
+
+        <div class="message-container">
+
+            <h2>Send Me a Message</h2>
+
+            <p>
+                Fill in the details below to prepare an email message.
+            </p>
+
+            <form action="mailto:miaaaaaa081@gmail.com.my"
+                  method="post"
+                  enctype="text/plain">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input type="text"
+                           id="name"
+                           name="Name"
+                           placeholder="Enter your name"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email</label>
+                    <input type="email"
+                           id="email"
+                           name="Email"
+                           placeholder="Enter your email"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text"
+                           id="subject"
+                           name="Subject"
+                           placeholder="Enter message subject"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea id="message"
+                              name="Message"
+                              placeholder="Write your message here..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING -->
+    <div class="closing">
+
+        <h2>Thank You for Visiting!</h2>
+
+        <p>
+            I appreciate your time exploring my personal website.
+            I hope you enjoyed learning more about me,
+            my background and my experiences.
+        </p>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 Amirah Syafiqah Binti Azmi |
+            Personal Website
+        </p>
+
+        <p>Designed and developed by Amirah Syafiqah.</p>
+    </footer>
+
+</body>
+</html>
